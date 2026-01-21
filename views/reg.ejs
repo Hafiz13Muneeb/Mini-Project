@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class='h-screen w-screen overflow-hidden flex flex-col'>
+    <nav>
+        <ul class="flex space-x-4 p-4 bg-gray-300">
+            <li><a href="/login" class="text-blue-500 hover:underline">Log in</a></li>
+        </ul>
+    </nav>
+    <section class="flex h-full flex-1 justify-center">
+        <h1 class="text-4xl m-4 p-5">Register Your Account</h1>
+        <div>
+            <form action="/register" method="post" class="flex flex-col items-center justify-center border-4 m-4 p-4 rounded">
+                <input type="text" name="username" placeholder="Username" class="border p-2 m-2"/>
+                <input type="email" name="email" placeholder="Email" class="border p-2 m-2"/>
+                <input type="password" name="password" placeholder="Password" class="border p-2 m-2"/>
+                <button type="submit" class="bg-blue-500 text-white p-2 rounded">Register Now</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-900 text-white h-screen w-screen overflow-hidden">
+
+    <!-- Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-30 flex items-center bg-gray-800 px-4 py-3">
+        <button id="menuBtn" class="mr-4 focus:outline-none">
+            <!-- Hamburger -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
+        <h1 class="text-lg font-semibold">
+            Hello <span class="text-blue-400">
+                <%= user.username %>
+            </span> 👋
+        </h1>
+        <a href="/imgUpload">
+            <img src="/images/uploads/<%= user.profile %>" alt="Profile Picture" class="w-10 h-10 object-cover rounded-full ml-auto">
+        </a>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-[-150%] z-20 w-64 h-full bg-gray-800 transition-all duration-300 pt-16">
+
+        <nav class="flex flex-col p-4 space-y-4">
+            <a href="/" class="hover:bg-gray-700 px-3 py-2 rounded">Home</a>
+            <a href="/createPost" class="hover:bg-gray-700 px-3 py-2 rounded">Create Post</a>
+            <a href="/imgUpload" class="hover:bg-gray-700 px-3 py-2 rounded">Set Profile Pic</a>
+            <a href="/logout" class="hover:bg-red-600 px-3 py-2 rounded">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="pt-20 px-6 h-full overflow-y-auto">
+        <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+            <% if (allUserPosts.length===0) { %>
+                <p class="text-gray-400">No posts yet.</p>
+                <% } %>
+
+                <% allUserPosts.reverse().forEach(post=> { %>
+                    <div class="bg-gray-800 rounded-xl p-5 shadow">
+                        <div class="mb-4 flex justify-center rounded-full">
+                            <img src="/images/uploads/<%= post.post %>" alt="Post Image" class="w-full h-auto mb-4">
+                        </div>
+                        <p class="text-gray-200 mb-4 leading-relaxed">
+                            <%= post.content %>
+                        </p>
+                        <span class="text-xs text-gray-400">
+                            <%= new Date(post.createdAt).toLocaleString() %>
+                        </span>
+                        <div class="flex justify-between items-center mt-4">
+                            <button class="py-2 px-5 rounded-sm active:scale-[1.1] bg-yellow-900"><a href="/edit/<%= post._id %>">Edit</a></button>
+                            <button class="py-2 px-5 rounded-sm active:scale-[1.1] bg-blue-500"><a href="/postUpload/<%= post._id %>">Upload img</a></button>
+                            <button class="py-2 px-5 rounded-sm active:scale-[1.1] bg-red-600"><a href="/delete/<%= post._id %>">Delete</a></button>
+                        </div>
+                    </div>
+                <% }); %>
+
+        </div>
+    </main>
+
+    <!-- Toggle Script -->
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        let open = false;
+
+        menuBtn.addEventListener('click', () => {
+            if (!open) {
+                sidebar.style.left = '0';
+            } else {
+                sidebar.style.left = '-150%';
+            }
+            open = !open;
+        });
+    </script>
+
+</body>
+
+</html>

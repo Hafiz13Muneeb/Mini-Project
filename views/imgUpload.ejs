@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class='h-screen w-screen overflow-hidden flex flex-col'>
+    <nav>
+        <ul class="flex space-x-4 p-4 bg-gray-300">
+            <li><a href="/" class="text-blue-500 hover:underline">Home</a></li>
+            <li><a href="/logout" class="text-blue-500 hover:underline">Log out</a></li>
+            <li><a href="/Profile" class="text-blue-500 hover:underline">Profile</a></li>
+        </ul>
+    </nav>
+    <section class="flex flex-col h-full flex-1 items-center justify-evenly">
+        <h1 class="text-4xl">Upload Your Image</h1>
+        <div>
+            <form class="flex flex-col justify-center items-center" enctype="multipart/form-data" action="/imgUpload" method="post">
+                <input class="outline-none border-1 p-2 m-2" type="file" name="images" required />
+                <button type="submit" class="bg-blue-500 text-white p-2 rounded">Upload Image</button>
+            </form>
+        </div>
+        <div class='container m-5 flex justify-center items-center'><a class="text-gray-400 p-3" href="/register">Register</a></div>
+    </section>
+</body>
+</html>

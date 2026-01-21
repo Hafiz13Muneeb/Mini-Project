@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class='h-screen w-screen flex flex-col'>
+    <nav>
+        <ul class="flex space-x-4 p-4 bg-gray-300">
+            <li><a href="/logout" class="text-blue-500 hover:underline">Log out</a></li>
+        </ul>
+    </nav>
+    <section class="flex h-full flex-1 justify-center bg-gray-400">
+        <h1>All Users:</h1> <br>
+        <ul>
+            <% allUsers.forEach(user=> { %>
+                <li>
+                    <strong>Username:</strong>
+                    <%= user.username %> | <br>
+                        <strong>Email:</strong>
+                        <%= user.email %> | <br>
+                            <strong>Password:</strong>
+                            <%= user.password %> <br>
+                </li>
+                <% }) %>
+        </ul>
+
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class='h-screen w-screen overflow-hidden flex flex-col'>
+    <nav>
+        <ul class="flex space-x-4 p-4 bg-gray-300">
+            <li><a href="/login" class="text-blue-500 hover:underline">Log in</a></li>
+            <li><a href="/register" class="text-blue-500 hover:underline">Register</a></li>
+        </ul>
+    </nav>
+    <section class="flex h-full flex-1 justify-center bg-gray-400">
+        <h1 class="text-4xl text-gray-300"><%= msg %></h1>
+    </section>
+</body>
+</html>
